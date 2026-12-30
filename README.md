@@ -20,6 +20,8 @@ Dibangun dengan **Yii 2** (PHP 8.1+) dan **MySQL/MariaDB** — tanpa Node.js, ta
 - Rating bintang (anti double-vote per IP+UA), komentar (bisa dimoderasi), newsletter subscribe.
 - Dark mode (tersimpan di cookie), mobile bottom bar, pencarian header, `sitemap.xml`, `robots.txt`, halaman error ramah.
 - SEO: meta title/description per halaman, Open Graph, JSON-LD `VideoGame` di halaman port, canonical.
+- **Multilingual:** **Bahasa Indonesia** sebagai bahasa default dan **English**, dapat diganti lewat switcher di topbar (`/language/id`, `/language/en`) atau query `?lang=`. Terjemahan UI ada di `messages/id/app.php`, halaman statis di `messages/id/pages.php`, dan setting default di `messages/id/settings.php` (nilai kustom dari admin tidak ditimpa).
+- Kontak pengembang: **aadscreet@gmail.com** — tampil di footer, halaman kontak, dan default `contact_email`.
 
 **Monetisasi**
 - 12 slot iklan (header, hero, in-feed setiap 6 kartu, sidebar, dalam artikel, atas download, gate banner, gate sidebar, **offers grid**, footer) — kelola dari admin.
@@ -658,21 +660,21 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A(["Admin membuka /admin"]) --> B{"Sudah login?"}
-    B -->|"Belum"| L["/admin/login<br/>maks. 5 percobaan gagal, blokir 120 detik"]
+    A["Admin membuka /admin"] --> B{"Sudah login?"}
+    B -->|"Belum"| L["/admin/login - maks. 5 percobaan gagal, blokir 120 detik"]
     L --> OK{"Username dan password valid?"}
     OK -->|"Tidak"| L
-    OK -->|"Ya"| D["Dashboard admin<br/>statistik, port populer, komentar, iklan, inbox"]
+    OK -->|"Ya"| D["Dashboard admin - statistik, port populer, komentar, iklan, inbox"]
     B -->|"Ya"| D
     D --> M{"Pilih modul"}
-    M -->|"Ports"| P["CRUD port, upload cover/screenshot, link download<br/>auto-generate SVG bila kosong, toggle publish/featured"]
+    M -->|"Ports"| P["CRUD port, upload cover dan screenshot, link download - auto-generate SVG bila kosong, toggle publish dan featured"]
     M -->|"Genres"| G["CRUD genre, warna, ikon, slug, urutan"]
-    M -->|"Ads"| AD["CRUD kreatif image/HTML, pilih slot, toggle aktif"]
-    M -->|"Comments"| C["Filter status/tipe/cari, approve/pending/spam, hapus"]
+    M -->|"Ads"| AD["CRUD kreatif image atau HTML, pilih slot, toggle aktif"]
+    M -->|"Comments"| C["Filter status, tipe, cari, approve, pending, spam, hapus"]
     M -->|"Pages"| PG["Edit 9 halaman statis HTML"]
-    M -->|"Inbox"| IN["Applications, requests, messages, subscribers<br/>tandai handled / hapus"]
-    M -->|"Settings"| S["Identitas situs, monetisasi, tampilan, analytics<br/>ganti username/password"]
-    P --> DB[("MySQL + assets/")]
+    M -->|"Inbox"| IN["Applications, requests, messages, subscribers - tandai handled atau hapus"]
+    M -->|"Settings"| S["Identitas situs, monetisasi, tampilan, analytics - ganti username dan password"]
+    P --> DB["MySQL dan assets"]
     G --> DB
     AD --> DB
     C --> DB
@@ -680,25 +682,25 @@ flowchart TD
     IN --> DB
     S --> DB
     DB --> D
-    D --> OUT(["Logout atau selesai"])
+    D --> OUT["Logout atau selesai"]
 ```
 
 ### 13.4 Flowchart Kontribusi Kode
 
 ```mermaid
 flowchart TD
-    A(["Ingin berkontribusi"]) --> B["Hubungi pemilik<br/>email esnpendosa@gmail.com atau GitHub"]
+    A["Ingin berkontribusi"] --> B["Hubungi pemilik - email aadscreet@gmail.com atau GitHub"]
     B --> C{"Disetujui tertulis?"}
-    C -->|"Tidak"| STOP(["Jangan fork publik, publish kode, atau kirim PR"])
+    C -->|"Tidak"| STOP["Jangan fork publik, publish kode, atau kirim PR"]
     C -->|"Ya"| D["Sepakati ruang lingkup, kanal kerja, dan hak kontribusi"]
-    D --> E["Kerja di branch / salinan privat yang disetujui"]
-    E --> F["Kirim diff / pull request ke repo resmi"]
+    D --> E["Kerja di branch atau salinan privat yang disetujui"]
+    E --> F["Kirim diff atau pull request ke repo resmi"]
     F --> G["Pemilik review dan uji perubahan"]
     G --> H{"Layak di-merge?"}
     H -->|"Tidak"| I["Revisi atau tolak"]
     I --> E
-    H -->|"Ya"| J["Pemilik merge dan push ke repo resmi<br/>github.com/esnpendosa/Situ-Port-APK"]
-    J --> K(["Kontribusi tercatat dan kredit diberikan"])
+    H -->|"Ya"| J["Pemilik merge dan push ke repo resmi - github.com/esnpendosa/Situ-Port-APK"]
+    J --> K["Kontribusi tercatat dan kredit diberikan"]
 ```
 
 ---
@@ -722,34 +724,28 @@ flowchart LR
     ADM["Admin / Pemilik"]
     SYS["Sistem"]
 
-    subgraph PUBUC["Use Case Publik"]
-        U1["UC-01 Lihat beranda"]
-        U2["UC-02 Jelajahi katalog"]
-        U3["UC-03 Lihat detail port"]
-        U4["UC-04 Beri rating"]
-        U5["UC-05 Kirim komentar"]
-        U6["UC-06 Unduh lewat gate"]
-        U7["UC-07 Baca halaman statis dan kirim form"]
-        U8["UC-08 Berlangganan newsletter"]
-    end
+    U1["UC-01 Lihat beranda"]
+    U2["UC-02 Jelajahi katalog"]
+    U3["UC-03 Lihat detail port"]
+    U4["UC-04 Beri rating"]
+    U5["UC-05 Kirim komentar"]
+    U6["UC-06 Unduh lewat gate"]
+    U7["UC-07 Baca halaman statis dan kirim form"]
+    U8["UC-08 Berlangganan newsletter"]
 
-    subgraph ADMUC["Use Case Admin"]
-        U9["UC-09 Login admin"]
-        U10["UC-10 Lihat dashboard"]
-        U11["UC-11 Kelola port"]
-        U12["UC-12 Kelola genre"]
-        U13["UC-13 Kelola iklan"]
-        U14["UC-14 Moderasi komentar"]
-        U15["UC-15 Kelola halaman statis"]
-        U16["UC-16 Kelola inbox"]
-        U17["UC-17 Pengaturan situs dan akun"]
-    end
+    U9["UC-09 Login admin"]
+    U10["UC-10 Lihat dashboard"]
+    U11["UC-11 Kelola port"]
+    U12["UC-12 Kelola genre"]
+    U13["UC-13 Kelola iklan"]
+    U14["UC-14 Moderasi komentar"]
+    U15["UC-15 Kelola halaman statis"]
+    U16["UC-16 Kelola inbox"]
+    U17["UC-17 Pengaturan situs dan akun"]
 
-    subgraph SYSUC["Use Case Sistem"]
-        U18["UC-18 Sitemap dan robots"]
-        U19["UC-19 Tracking impresi dan klik iklan"]
-        U20["UC-20 Operasional CLI"]
-    end
+    U18["UC-18 Sitemap dan robots"]
+    U19["UC-19 Tracking impresi dan klik iklan"]
+    U20["UC-20 Operasional CLI"]
 
     VIS --> U1
     VIS --> U2
@@ -888,7 +884,7 @@ Perlindungan diterapkan berlapis — hukum, arsitektur, keamanan aplikasi, dan o
 
 Kontribusi **hanya diterima melalui persetujuan tertulis terlebih dahulu** dari Pemilik.
 
-1. **Hubungi Pemilik terlebih dahulu** melalui email **esnpendosa@gmail.com** atau GitHub **https://github.com/esnpendosa** dengan subjek `[Kontribusi PortForge] Nama — Ringkasan Perubahan`.
+1. **Hubungi Pemilik terlebih dahulu** melalui email **aadscreet@gmail.com** atau GitHub **https://github.com/esnpendosa** dengan subjek `[Kontribusi PortForge] Nama — Ringkasan Perubahan`.
 2. Sertakan dalam pesan: latar belakang, rencana perubahan, file yang akan disentuh, estimasi waktu, dan cara pengujian.
 3. **Tunggu persetujuan tertulis.** Sebelum disetujui, jangan membuat fork publik, mem-publish kode, atau mengirim pull request.
 4. Setelah disetujui, Pemilik menentukan kanal kerja: branch di repositori resmi, salinan/fork privat yang disetujui, atau patch melalui email.
@@ -926,8 +922,8 @@ Checklist kontribusi yang disetujui:
 
 | Keperluan | Kontak |
 |---|---|
-| Kontribusi kode | **esnpendosa@gmail.com** — subjek `[Kontribusi PortForge] Nama — Ringkasan` |
-| Perizinan komersial / lisensi tertulis | **esnpendosa@gmail.com** |
-| Laporan pelanggaran lisensi | **esnpendosa@gmail.com** |
+| Kontribusi kode | **aadscreet@gmail.com** — subjek `[Kontribusi PortForge] Nama — Ringkasan` |
+| Perizinan komersial / lisensi tertulis | **aadscreet@gmail.com** |
+| Laporan pelanggaran lisensi | **aadscreet@gmail.com** |
 | GitHub | **https://github.com/esnpendosa** |
 | Repositori resmi | **https://github.com/esnpendosa/Situ-Port-APK** |

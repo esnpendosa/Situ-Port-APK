@@ -59,21 +59,21 @@ class ApiController extends Controller
         $req = Yii::$app->request;
         if (!$req->isPost) {
             Yii::$app->response->statusCode = 405;
-            return ['ok' => false, 'error' => 'POST required.'];
+            return ['ok' => false, 'error' => Yii::t('app', 'POST required.')];
         }
 
         $portId = (int) $req->post('port_id', 0);
         $score  = (int) $req->post('score', 0);
         if ($score < 1 || $score > 5) {
             Yii::$app->response->statusCode = 422;
-            return ['ok' => false, 'error' => 'Choose a rating between 1 and 5 stars.'];
+            return ['ok' => false, 'error' => Yii::t('app', 'Choose a rating between 1 and 5 stars.')];
         }
 
         /** @var Port|null $port */
         $port = Port::findOne(['id' => $portId, 'status' => 'published']);
         if (!$port) {
             Yii::$app->response->statusCode = 404;
-            return ['ok' => false, 'error' => 'Port not found.'];
+            return ['ok' => false, 'error' => Yii::t('app', 'Port not found.')];
         }
 
         $hash = hash('sha256', ($req->userIP ?: '0.0.0.0') . '|' . ($req->userAgent ?: '') . '|rate');

@@ -19,7 +19,7 @@ class PortController extends Controller
         /** @var Port|null $port */
         $port = Port::find()->with(['genre', 'links'])->where(['slug' => $slug, 'status' => 'published'])->one();
         if (!$port) {
-            throw new NotFoundHttpException('That port does not exist or was unpublished.');
+            throw new NotFoundHttpException(Yii::t('app', 'That port does not exist or was unpublished.'));
         }
 
         // Unique-ish view counter (once per session per port).
@@ -72,7 +72,7 @@ class PortController extends Controller
     {
         $port = Port::findBySlug($slug);
         if (!$port) {
-            throw new NotFoundHttpException('That port does not exist.');
+            throw new NotFoundHttpException(Yii::t('app', 'That port does not exist.'));
         }
         if (!Yii::$app->request->isPost) {
             return $this->redirect(['/port/view', 'slug' => $slug]);
@@ -83,7 +83,7 @@ class PortController extends Controller
 
         // Honeypot
         if (trim((string) ($post['website'] ?? '')) !== '') {
-            Yii::$app->session->setFlash('error', 'Your comment could not be posted.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Your comment could not be posted.'));
             return $this->redirect($back);
         }
 
@@ -94,13 +94,13 @@ class PortController extends Controller
         $body = trim((string) ($post['body'] ?? ''));
 
         if (mb_strlen($body) < 2) {
-            Yii::$app->session->setFlash('error', 'Please write a slightly longer comment.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Please write a slightly longer comment.'));
             return $this->redirect($back);
         }
 
         $comment = new Comment();
         $comment->port_id    = $port->id;
-        $comment->name       = mb_substr(trim((string) ($post['name'] ?? '')), 0, 80) ?: 'Anonymous';
+        $comment->name       = mb_substr(trim((string) ($post['name'] ?? '')), 0, 80) ?: Yii::t('app', 'Anonymous');
         $comment->email      = mb_substr(trim((string) ($post['email'] ?? '')), 0, 120);
         $comment->type       = $type;
         $comment->body       = mb_substr($body, 0, 2000);
@@ -112,10 +112,10 @@ class PortController extends Controller
 
         if ($comment->save(false)) {
             Yii::$app->session->setFlash('success', $moderation
-                ? 'Thanks! Your comment was submitted and is awaiting moderation.'
-                : 'Your comment was posted. Thanks for joining the discussion!');
+                ? Yii::t('app', 'Thanks! Your comment was submitted and is awaiting moderation.')
+                : Yii::t('app', 'Your comment was posted. Thanks for joining the discussion!'));
         } else {
-            Yii::$app->session->setFlash('error', 'We could not save your comment. Please try again.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'We could not save your comment. Please try again.'));
         }
 
         return $this->redirect($back);

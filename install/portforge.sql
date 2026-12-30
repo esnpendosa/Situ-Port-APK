@@ -416,7 +416,7 @@ CREATE TABLE `settings` (
 
 LOCK TABLES `settings` WRITE;
 /*!40000 ALTER TABLE `settings` DISABLE KEYS */;
-INSERT INTO `settings` VALUES ('ads_enabled','1'),('analytics_code',''),('comments_moderation','1'),('contact_email','hello@portforge.example'),('countdown_seconds','10'),('default_theme','light'),('footer_note','PortForge is a community catalog of Android ports. Credits always stay with the original port creators — we do not claim ownership of their work.'),('per_page','12'),('revenue_share','50'),('site_description','Discover Android ports of PC and console games. Browse releases and updates, compare requirements and download from a catalog refreshed every day.'),('site_name','PortForge'),('site_tagline','PC & console games, forged for Android'),('telegram_url','https://t.me/');
+INSERT INTO `settings` VALUES ('ads_enabled','1'),('analytics_code',''),('comments_moderation','1'),('contact_email','aadscreet@gmail.com'),('countdown_seconds','10'),('default_theme','light'),('footer_note','PortForge is a community catalog of Android ports. Credits always stay with the original port creators — we do not claim ownership of their work.'),('per_page','12'),('revenue_share','50'),('site_description','Discover Android ports of PC and console games. Browse releases and updates, compare requirements and download from a catalog refreshed every day.'),('site_name','PortForge'),('site_tagline','PC & console games, forged for Android'),('telegram_url','https://t.me/');
 /*!40000 ALTER TABLE `settings` ENABLE KEYS */;
 UNLOCK TABLES;
 

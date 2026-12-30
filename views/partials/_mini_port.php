@@ -18,8 +18,8 @@ $g = $port->genre;
     <span class="mini-info">
         <strong><?= Html::encode($port->title) ?></strong>
         <span class="mini-sub">
-            <?= Html::encode($g->name ?? 'Port') ?> · <?= Html::encode($port->version) ?>
-            <?php if ($rank !== null): ?> · <?= Html::encode(Site::num($port->downloads)) ?> downloads<?php endif; ?>
+            <?= Html::encode($g->name ?? Yii::t('app', 'Port')) ?> · <?= Html::encode($port->version) ?>
+            <?php if ($rank !== null): ?> · <?= Html::encode(Yii::t('app', '{n} downloads', ['n' => Site::num($port->downloads)])) ?><?php endif; ?>
         </span>
     </span>
 </a>

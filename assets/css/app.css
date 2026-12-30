@@ -384,6 +384,28 @@ ul, ol {
     opacity: .4;
 }
 
+.topbar-links .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    opacity: 1;
+}
+
+.topbar-links .lang-switch a {
+    opacity: .6;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+.topbar-links .lang-switch a.is-active {
+    opacity: 1;
+    color: var(--lime);
+}
+
+.lang-switch-nav {
+    display: none;
+}
+
 .site-header {
     position: sticky;
     top: 0;
@@ -805,6 +827,20 @@ ul, ol {
 }
 
 .footer-social a:hover {
+    text-decoration: underline;
+}
+
+.footer-dev {
+    margin: 10px 0 0;
+    font-size: .82rem;
+    color: #a79fba;
+}
+
+.footer-dev a {
+    color: var(--lime);
+}
+
+.footer-dev a:hover {
     text-decoration: underline;
 }
 
@@ -4545,6 +4581,26 @@ body:has(.mobile-bar) {
 
     .topbar-links {
         display: none;
+    }
+
+    .lang-switch-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 4px 4px;
+        margin-top: 6px;
+        border-top: 1px solid var(--border);
+        font-size: .82rem;
+        font-weight: 700;
+    }
+
+    .lang-switch-nav a {
+        opacity: .6;
+    }
+
+    .lang-switch-nav a.is-active {
+        opacity: 1;
+        color: var(--accent);
     }
 
     .topbar-in {

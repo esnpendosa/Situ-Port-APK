@@ -22,8 +22,8 @@ $mk = static function (int $p) use ($route, $query): string {
 $start = max(1, $page - 2);
 $end   = min($pages, $page + 2);
 ?>
-<nav class="pagination" aria-label="Catalog pages">
-    <?php if ($page > 1): ?><a class="page-btn" href="<?= Html::encode($mk($page - 1)) ?>" rel="prev"><?= Icon::svg('chevron-left', 15) ?> Prev</a><?php endif; ?>
+<nav class="pagination" aria-label="<?= Html::encode(Yii::t('app', 'Catalog pages')) ?>">
+    <?php if ($page > 1): ?><a class="page-btn" href="<?= Html::encode($mk($page - 1)) ?>" rel="prev"><?= Icon::svg('chevron-left', 15) ?> <?= Html::encode(Yii::t('app', 'Prev')) ?></a><?php endif; ?>
     <?php if ($start > 1): ?>
         <a class="page-btn" href="<?= Html::encode($mk(1)) ?>">1</a>
         <?php if ($start > 2): ?><span class="page-dots">…</span><?php endif; ?>
@@ -39,5 +39,5 @@ $end   = min($pages, $page + 2);
         <?php if ($end < $pages - 1): ?><span class="page-dots">…</span><?php endif; ?>
         <a class="page-btn" href="<?= Html::encode($mk($pages)) ?>"><?= $pages ?></a>
     <?php endif; ?>
-    <?php if ($page < $pages): ?><a class="page-btn" href="<?= Html::encode($mk($page + 1)) ?>" rel="next">Next <?= Icon::svg('chevron-right', 15) ?></a><?php endif; ?>
+    <?php if ($page < $pages): ?><a class="page-btn" href="<?= Html::encode($mk($page + 1)) ?>" rel="next"><?= Html::encode(Yii::t('app', 'Next')) ?> <?= Icon::svg('chevron-right', 15) ?></a><?php endif; ?>
 </nav>

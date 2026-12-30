@@ -27,7 +27,7 @@ class CatalogController extends Controller
         $total   = $result['total'];
         $pages   = max(1, (int) ceil($total / $perPage));
         if ($page > $pages && $total > 0) {
-            throw new NotFoundHttpException('This catalog page does not exist.');
+            throw new NotFoundHttpException(Yii::t('app', 'This catalog page does not exist.'));
         }
 
         $genres      = Genre::withCounts();

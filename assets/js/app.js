@@ -9,6 +9,23 @@
     var PF = window.PF || {};
     var root = document.documentElement;
 
+    function t(key, fallback) {
+        var strings = PF.strings || {};
+        return Object.prototype.hasOwnProperty.call(strings, key) ? strings[key] : (fallback || key);
+    }
+
+    function tf(key, fallback, vars) {
+        var out = t(key, fallback);
+        Object.keys(vars || {}).forEach(function (name) {
+            out = out.split('{' + name + '}').join(String(vars[name]));
+        });
+        return out;
+    }
+
+    function tn(n, singularKey, pluralKey, singularFallback, pluralFallback) {
+        return t(n === 1 ? singularKey : pluralKey, n === 1 ? singularFallback : pluralFallback);
+    }
+
     function meta(name) {
         var el = document.querySelector('meta[name="' + name + '"]');
         return el ? el.getAttribute('content') || '' : '';
@@ -54,7 +71,7 @@
         el.className = 'toast toast-' + type;
         el.setAttribute('role', 'status');
         el.innerHTML = '<span class="toast-msg">' + escapeHtml(message) + '</span>' +
-            '<button type="button" class="toast-x" aria-label="Dismiss"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+            '<button type="button" class="toast-x" aria-label="' + escapeHtml(t('dismiss', 'Dismiss')) + '"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
         var remove = function () {
             el.classList.add('is-leaving');
             window.setTimeout(function () {
@@ -86,10 +103,10 @@
             body: body.toString()
         }).then(function (res) {
             return res.json().catch(function () {
-                return { ok: false, error: 'Unexpected server response (' + res.status + ').' };
+                return { ok: false, error: tf('unexpectedResponse', 'Unexpected server response ({status}).', { status: res.status }) };
             }).then(function (json) {
                 if (!res.ok && json && !json.error) {
-                    json.error = 'Request failed (' + res.status + ').';
+                    json.error = tf('requestFailed', 'Request failed ({status}).', { status: res.status });
                 }
                 return json;
             });
@@ -102,8 +119,8 @@
         document.cookie = 'pf_theme=' + theme + '; path=/; max-age=31536000; SameSite=Lax';
         var btn = $('#themeToggle');
         if (btn) {
-            btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-            btn.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+            btn.setAttribute('aria-label', theme === 'dark' ? t('switchToLight', 'Switch to light mode') : t('switchToDark', 'Switch to dark mode'));
+            btn.setAttribute('title', theme === 'dark' ? t('switchToLight', 'Switch to light mode') : t('switchToDark', 'Switch to dark mode'));
         }
     }
 
@@ -122,7 +139,7 @@
         var setMenu = function (open) {
             mainNav.classList.toggle('is-open', open);
             menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            menuBtn.setAttribute('aria-label', open ? t('closeMenu', 'Close menu') : t('openMenu', 'Open menu'));
         };
         menuBtn.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -175,7 +192,7 @@
             loadMoreBtn.classList.add('is-loading');
             loadMoreBtn.setAttribute('aria-busy', 'true');
             if (lmLabel) {
-                lmLabel.textContent = 'Loading ports…';
+                lmLabel.textContent = t('loadingPorts', 'Loading ports…');
             }
             if (lmMsg) {
                 lmMsg.textContent = '';
@@ -186,12 +203,12 @@
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             }).then(function (res) {
                 if (!res.ok) {
-                    throw new Error('Server responded with ' + res.status);
+                    throw new Error(tf('serverResponded', 'Server responded with {status}', { status: res.status }));
                 }
                 return res.json();
             }).then(function (json) {
                 if (!json || !json.ok) {
-                    throw new Error((json && json.error) || 'Could not load more ports.');
+                    throw new Error((json && json.error) || t('couldNotLoadPorts', 'Could not load more ports.'));
                 }
                 var grid = $('#port-grid');
                 if (grid && json.html) {
@@ -211,25 +228,25 @@
                 if (hasMore) {
                     var remaining = Math.max(0, total - page * per);
                     if (lmCount) {
-                        lmCount.textContent = remaining + ' remaining';
+                        lmCount.textContent = tf('remaining', '{n} remaining', { n: remaining });
                     }
                     if (lmLabel) {
-                        lmLabel.textContent = 'Load more ports';
+                        lmLabel.textContent = t('loadMorePorts', 'Load more ports');
                     }
                 } else {
                     if (lmWrap) {
                         lmWrap.hidden = true;
                     }
                     if (lmMsg) {
-                        lmMsg.textContent = 'You have reached the end of the catalog.';
+                        lmMsg.textContent = t('endOfCatalog', 'You have reached the end of the catalog.');
                     }
                 }
             }).catch(function (err) {
                 if (lmMsg) {
-                    lmMsg.textContent = (err && err.message) ? err.message : 'Could not load more ports. Please try again.';
+                    lmMsg.textContent = (err && err.message) ? err.message : t('couldNotLoadPortsRetry', 'Could not load more ports. Please try again.');
                 }
                 if (lmLabel) {
-                    lmLabel.textContent = 'Load more ports';
+                    lmLabel.textContent = t('loadMorePorts', 'Load more ports');
                 }
             }).then(function () {
                 loadMoreBtn.classList.remove('is-loading');
@@ -260,7 +277,7 @@
                 var score = parseInt(star.getAttribute('data-score'), 10) || 0;
                 rateBox.setAttribute('data-busy', '1');
                 if (rateMsg) {
-                    rateMsg.textContent = 'Saving your rating…';
+                    rateMsg.textContent = t('savingRating', 'Saving your rating…');
                 }
                 postForm(rateBox.getAttribute('data-url'), {
                     port_id: rateBox.getAttribute('data-port'),
@@ -272,34 +289,34 @@
                             rateAvg.textContent = json.full || json.avg;
                         }
                         if (rateCount) {
-                            rateCount.textContent = json.count + (json.count === 1 ? ' vote' : ' votes');
+                            rateCount.textContent = json.count + ' ' + tn(json.count, 'vote', 'votes', 'vote', 'votes');
                         }
                         paintStars(isNaN(avg) ? score : avg);
                         if (rateMsg) {
-                            rateMsg.textContent = 'Thanks! Your rating was saved.';
+                            rateMsg.textContent = t('ratingSavedThanks', 'Thanks! Your rating was saved.');
                         }
-                        toast('Rating saved — thank you!', 'success');
+                        toast(t('ratingSavedToast', 'Rating saved — thank you!'), 'success');
                     } else if (json && json.error === 'already') {
                         if (!isNaN(avg) && rateAvg) {
                             rateAvg.textContent = json.avg;
                         }
                         if (json.count != null && rateCount) {
-                            rateCount.textContent = json.count + (json.count === 1 ? ' vote' : ' votes');
+                            rateCount.textContent = json.count + ' ' + tn(json.count, 'vote', 'votes', 'vote', 'votes');
                         }
                         if (!isNaN(avg)) {
                             paintStars(avg);
                         }
                         if (rateMsg) {
-                            rateMsg.textContent = 'You have already rated this port.';
+                            rateMsg.textContent = t('alreadyRated', 'You have already rated this port.');
                         }
                     } else {
                         if (rateMsg) {
-                            rateMsg.textContent = (json && json.error) || 'Could not save your rating.';
+                            rateMsg.textContent = (json && json.error) || t('couldNotSaveRating', 'Could not save your rating.');
                         }
                     }
                 }).catch(function () {
                     if (rateMsg) {
-                        rateMsg.textContent = 'Network error — please try again.';
+                        rateMsg.textContent = t('networkError', 'Network error — please try again.');
                     }
                 }).then(function () {
                     rateBox.removeAttribute('data-busy');
@@ -331,7 +348,7 @@
             commentsBtn.classList.add('is-loading');
             commentsBtn.setAttribute('aria-busy', 'true');
             if (commentsLabel) {
-                commentsLabel.textContent = 'Loading comments…';
+                commentsLabel.textContent = t('loadingComments', 'Loading comments…');
             }
 
             fetch(commentsBtn.getAttribute('data-endpoint') + '?' + params.toString(), {
@@ -339,12 +356,12 @@
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             }).then(function (res) {
                 if (!res.ok) {
-                    throw new Error('Server responded with ' + res.status);
+                    throw new Error(tf('serverResponded', 'Server responded with {status}', { status: res.status }));
                 }
                 return res.json();
             }).then(function (json) {
                 if (!json || !json.ok) {
-                    throw new Error('Could not load more comments.');
+                    throw new Error((json && json.error) || t('couldNotLoadComments', 'Could not load more comments.'));
                 }
                 if (commentList && json.html) {
                     var tpl = document.createElement('template');
@@ -362,20 +379,20 @@
                 if (hasMore) {
                     commentsBtn.setAttribute('data-next', String(page + 1));
                     if (commentsLabel) {
-                        commentsLabel.textContent = 'Load more comments';
+                        commentsLabel.textContent = t('loadMoreComments', 'Load more comments');
                     }
                     if (commentsSmall) {
                         var remaining = Math.max(0, total - page * 8);
-                        commentsSmall.textContent = remaining + ' remaining';
+                        commentsSmall.textContent = tf('remaining', '{n} remaining', { n: remaining });
                     }
                 } else if (commentsWrap) {
                     commentsWrap.hidden = true;
                 }
             }).catch(function () {
                 if (commentsLabel) {
-                    commentsLabel.textContent = 'Load more comments';
+                    commentsLabel.textContent = t('loadMoreComments', 'Load more comments');
                 }
-                toast('Could not load more comments. Please try again.', 'error');
+                toast(t('couldNotLoadCommentsRetry', 'Could not load more comments. Please try again.'), 'error');
             }).then(function () {
                 commentsBtn.classList.remove('is-loading');
                 commentsBtn.removeAttribute('aria-busy');
@@ -401,7 +418,7 @@
             var caption = shot.getAttribute('data-caption') || '';
             if (lbImg) {
                 lbImg.src = src;
-                lbImg.alt = caption || 'Screenshot';
+                lbImg.alt = caption || t('screenshot', 'Screenshot');
             }
             if (lbCaption) {
                 lbCaption.textContent = caption || (current + 1 + ' / ' + shots.length);
@@ -590,7 +607,7 @@
             if (input && !input.checkValidity()) {
                 e.preventDefault();
                 input.focus();
-                toast('Please enter a valid email address.', 'error');
+                toast(t('invalidEmail', 'Please enter a valid email address.'), 'error');
             }
         });
     });

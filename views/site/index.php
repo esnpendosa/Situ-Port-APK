@@ -26,28 +26,28 @@ $share = Site::setting('revenue_share', '50');
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
         <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> <?= (int) $stats['ports'] ?> ports · <?= (int) $stats['genres'] ?> genres · updated daily</p>
-            <h1 class="hero-title">PC &amp; console games, <span class="hl">forged for Android<svg class="hl-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 2, 110 16, 160 8 S 250 4, 296 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span>.</h1>
-            <p class="hero-lead">Hand-checked Android ports of your favourite PC and console games. Compare versions, check device requirements and follow a clear install guide — no guesswork, no clutter.</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> <?= Html::encode(Yii::t('app', '{ports} ports · {genres} genres · updated daily', ['ports' => (int) $stats['ports'], 'genres' => (int) $stats['genres']])) ?></p>
+            <h1 class="hero-title"><?= Html::encode(Yii::t('app', 'PC & console games,')) ?> <span class="hl"><?= Html::encode(Yii::t('app', 'forged for Android')) ?><svg class="hl-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 2, 110 16, 160 8 S 250 4, 296 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span>.</h1>
+            <p class="hero-lead"><?= Html::encode(Yii::t('app', 'Hand-checked Android ports of your favourite PC and console games. Compare versions, check device requirements and follow a clear install guide — no guesswork, no clutter.')) ?></p>
 
             <form class="hero-search" action="<?= Url::to(['/catalog/index']) ?>" method="get" role="search">
-                <label class="sr-only" for="heroSearch">Search ports</label>
+                <label class="sr-only" for="heroSearch"><?= Html::encode(Yii::t('app', 'Search ports')) ?></label>
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                <input id="heroSearch" type="search" name="q" placeholder="Try “drift”, “open world” or “JRPG”…" autocomplete="off">
-                <button type="submit" class="btn btn-primary">Search ports</button>
+                <input id="heroSearch" type="search" name="q" placeholder="<?= Html::encode(Yii::t('app', 'Try “drift”, “open world” or “JRPG”…')) ?>" autocomplete="off">
+                <button type="submit" class="btn btn-primary"><?= Html::encode(Yii::t('app', 'Search ports')) ?></button>
             </form>
 
             <div class="quick-tags">
-                <span>Popular:</span>
+                <span><?= Html::encode(Yii::t('app', 'Popular:')) ?></span>
                 <?php foreach (['Drift', 'Open world', 'JRPG', 'Cozy', 'Roguelike'] as $tag): ?>
                     <a href="<?= Url::to(['/catalog/index', 'q' => $tag]) ?>"><?= Html::encode($tag) ?></a>
                 <?php endforeach; ?>
             </div>
 
             <dl class="hero-stats">
-                <div><dt><?= Html::encode(Site::num($stats['ports'])) ?></dt><dd>ports listed</dd></div>
-                <div><dt><?= Html::encode(Site::num($stats['downloads'])) ?></dt><dd>downloads served</dd></div>
-                <div><dt><?= date('M Y') ?></dt><dd>last catalog refresh</dd></div>
+                <div><dt><?= Html::encode(Site::num($stats['ports'])) ?></dt><dd><?= Html::encode(Yii::t('app', 'ports listed')) ?></dd></div>
+                <div><dt><?= Html::encode(Site::num($stats['downloads'])) ?></dt><dd><?= Html::encode(Yii::t('app', 'downloads served')) ?></dd></div>
+                <div><dt><?= Html::encode(Site::date(date('Y-m-d'), 'M Y')) ?></dt><dd><?= Html::encode(Yii::t('app', 'last catalog refresh')) ?></dd></div>
             </dl>
         </div>
 
@@ -55,8 +55,8 @@ $share = Site::setting('revenue_share', '50');
             <?php if ($hero): ?>
                 <article class="hero-card">
                     <a class="hero-card-cover" href="<?= Html::encode($hero->viewUrl()) ?>">
-                        <img src="<?= Html::encode($hero->coverUrl()) ?>" alt="<?= Html::encode($hero->title) ?> cover art" width="800" height="500">
-                        <span class="hero-flag"><?= Icon::svg('star', 12) ?> Featured port</span>
+                        <img src="<?= Html::encode($hero->coverUrl()) ?>" alt="<?= Html::encode($hero->title) ?> <?= Html::encode(Yii::t('app', 'cover art')) ?>" width="800" height="500">
+                        <span class="hero-flag"><?= Icon::svg('star', 12) ?> <?= Html::encode(Yii::t('app', 'Featured port')) ?></span>
                     </a>
                     <div class="hero-card-body">
                         <div class="hero-card-chips">
@@ -70,17 +70,17 @@ $share = Site::setting('revenue_share', '50');
                         <h2 class="hero-card-title"><a href="<?= Html::encode($hero->viewUrl()) ?>"><?= Html::encode($hero->title) ?></a></h2>
                         <p class="hero-card-desc"><?= Html::encode(mb_strimwidth((string) $hero->short_desc, 0, 150, '…')) ?></p>
                         <div class="hero-card-foot">
-                            <span class="hero-meta"><strong><?= $hero->rating_count ? Html::encode($hero->formattedRating()) : 'New' ?></strong> <?= Icon::svg('star', 12) ?> · <?= Html::encode(Site::num($hero->downloads)) ?> downloads</span>
-                            <a class="btn btn-primary" href="<?= Html::encode($hero->viewUrl()) ?>#download">Download</a>
+                            <span class="hero-meta"><strong><?= $hero->rating_count ? Html::encode($hero->formattedRating()) : Html::encode(Yii::t('app', 'New')) ?></strong> <?= Icon::svg('star', 12) ?> · <?= Html::encode(Yii::t('app', '{n} downloads', ['n' => Site::num($hero->downloads)])) ?></span>
+                            <a class="btn btn-primary" href="<?= Html::encode($hero->viewUrl()) ?>#download"><?= Html::encode(Yii::t('app', 'Download')) ?></a>
                         </div>
                     </div>
                 </article>
             <?php else: ?>
                 <div class="hero-card hero-card-empty">
                     <div class="hero-card-body">
-                        <h2 class="hero-card-title">Your catalog starts here</h2>
-                        <p class="hero-card-desc">No ports have been published yet. Sign in to the admin panel and add the first one.</p>
-                        <a class="btn btn-primary" href="<?= Url::to(['/admin/login']) ?>">Open admin panel</a>
+                        <h2 class="hero-card-title"><?= Html::encode(Yii::t('app', 'Your catalog starts here')) ?></h2>
+                        <p class="hero-card-desc"><?= Html::encode(Yii::t('app', 'No ports have been published yet. Sign in to the admin panel and add the first one.')) ?></p>
+                        <a class="btn btn-primary" href="<?= Url::to(['/admin/login']) ?>"><?= Html::encode(Yii::t('app', 'Open admin panel')) ?></a>
                     </div>
                 </div>
             <?php endif; ?>
@@ -106,17 +106,17 @@ $share = Site::setting('revenue_share', '50');
     <div class="container">
         <div class="section-head">
             <div>
-                <p class="kicker">Find your lane</p>
-                <h2>Pick a genre</h2>
+                <p class="kicker"><?= Html::encode(Yii::t('app', 'Find your lane')) ?></p>
+                <h2><?= Html::encode(Yii::t('app', 'Pick a genre')) ?></h2>
             </div>
-            <a class="link-more" href="<?= Url::to(['/catalog/index']) ?>">View all ports <?= Icon::svg('arrow-right', 15) ?></a>
+            <a class="link-more" href="<?= Url::to(['/catalog/index']) ?>"><?= Html::encode(Yii::t('app', 'View all ports')) ?> <?= Icon::svg('arrow-right', 15) ?></a>
         </div>
         <div class="genre-strip">
             <?php foreach ($genres as $g): ?>
                 <a class="genre-tile" href="<?= Url::to(['/catalog/index', 'genre' => $g->slug]) ?>" style="--c1: <?= Html::encode($g->color) ?>; --c2: <?= Html::encode($g->color2) ?>">
                     <span class="genre-icon" style="color: <?= Html::encode($g->color) ?>" aria-hidden="true"><?= Icon::genre($g->icon, 22) ?></span>
                     <span class="genre-name"><?= Html::encode($g->name) ?></span>
-                    <span class="genre-count"><?= (int) $g->port_count ?> port<?= (int) $g->port_count === 1 ? '' : 's' ?></span>
+                    <span class="genre-count"><?= Html::encode((int) $g->port_count === 1 ? Yii::t('app', '{n} port', ['n' => (int) $g->port_count]) : Yii::t('app', '{n} ports', ['n' => (int) $g->port_count])) ?></span>
                 </a>
             <?php endforeach; ?>
         </div>
@@ -127,10 +127,10 @@ $share = Site::setting('revenue_share', '50');
     <div class="container">
         <div class="section-head">
             <div>
-                <p class="kicker">Just landed</p>
-                <h2>Fresh ports</h2>
+                <p class="kicker"><?= Html::encode(Yii::t('app', 'Just landed')) ?></p>
+                <h2><?= Html::encode(Yii::t('app', 'Fresh ports')) ?></h2>
             </div>
-            <a class="link-more" href="<?= Url::to(['/catalog/index', 'sort' => 'new']) ?>">Browse new releases <?= Icon::svg('arrow-right', 15) ?></a>
+            <a class="link-more" href="<?= Url::to(['/catalog/index', 'sort' => 'new']) ?>"><?= Html::encode(Yii::t('app', 'Browse new releases')) ?> <?= Icon::svg('arrow-right', 15) ?></a>
         </div>
         <?php if ($fresh): ?>
             <div class="port-grid">
@@ -139,7 +139,7 @@ $share = Site::setting('revenue_share', '50');
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="empty-state"><h3>Nothing here yet</h3><p>New ports will show up as soon as they are published.</p></div>
+            <div class="empty-state"><h3><?= Html::encode(Yii::t('app', 'Nothing here yet')) ?></h3><p><?= Html::encode(Yii::t('app', 'New ports will show up as soon as they are published.')) ?></p></div>
         <?php endif; ?>
     </div>
 </section>
@@ -152,10 +152,10 @@ $share = Site::setting('revenue_share', '50');
         <div class="home-split-main">
             <div class="section-head">
                 <div>
-                    <p class="kicker">Most wanted</p>
-                    <h2>Most downloaded right now</h2>
+                    <p class="kicker"><?= Html::encode(Yii::t('app', 'Most wanted')) ?></p>
+                    <h2><?= Html::encode(Yii::t('app', 'Most downloaded right now')) ?></h2>
                 </div>
-                <a class="link-more" href="<?= Url::to(['/catalog/index', 'sort' => 'downloads']) ?>">Full ranking <?= Icon::svg('arrow-right', 15) ?></a>
+                <a class="link-more" href="<?= Url::to(['/catalog/index', 'sort' => 'downloads']) ?>"><?= Html::encode(Yii::t('app', 'Full ranking')) ?> <?= Icon::svg('arrow-right', 15) ?></a>
             </div>
             <?php if ($top): ?>
                 <div class="rank-list">
@@ -164,13 +164,13 @@ $share = Site::setting('revenue_share', '50');
                     <?php endforeach; ?>
                 </div>
             <?php else: ?>
-                <div class="empty-state"><p>No downloads recorded yet.</p></div>
+                <div class="empty-state"><p><?= Html::encode(Yii::t('app', 'No downloads recorded yet.')) ?></p></div>
             <?php endif; ?>
         </div>
 
         <aside class="home-split-side">
             <div class="panel">
-                <h3 class="panel-title">Recently updated</h3>
+                <h3 class="panel-title"><?= Html::encode(Yii::t('app', 'Recently updated')) ?></h3>
                 <div class="update-list">
                     <?php foreach ($updated as $p): ?>
                         <a class="update-row" href="<?= Html::encode($p->viewUrl()) ?>">
@@ -184,10 +184,10 @@ $share = Site::setting('revenue_share', '50');
                 </div>
             </div>
             <div class="panel creator-mini">
-                <p class="kicker kicker-light">For port creators</p>
-                <h3>You forged the port.<br>We bring the players.</h3>
-                <p>Publish releases, keep them updated and earn <strong><?= Html::encode($share) ?>%</strong> of the ad revenue from your download pages.</p>
-                <a class="btn btn-accent btn-block" href="<?= Url::to(['/site/page', 'slug' => 'authors']) ?>">Join the partner program</a>
+                <p class="kicker kicker-light"><?= Html::encode(Yii::t('app', 'For port creators')) ?></p>
+                <h3><?= Html::encode(Yii::t('app', 'You forged the port.')) ?><br><?= Html::encode(Yii::t('app', 'We bring the players.')) ?></h3>
+                <p><?= Html::encode(Yii::t('app', 'Publish releases, keep them updated and earn')) ?> <strong><?= Html::encode($share) ?>%</strong> <?= Html::encode(Yii::t('app', 'of the ad revenue from your download pages.')) ?></p>
+                <a class="btn btn-accent btn-block" href="<?= Url::to(['/site/page', 'slug' => 'authors']) ?>"><?= Html::encode(Yii::t('app', 'Join the partner program')) ?></a>
             </div>
         </aside>
     </div>
@@ -197,25 +197,25 @@ $share = Site::setting('revenue_share', '50');
     <div class="container">
         <div class="section-head center">
             <div>
-                <p class="kicker">How it works</p>
-                <h2>From discovery to first launch</h2>
+                <p class="kicker"><?= Html::encode(Yii::t('app', 'How it works')) ?></p>
+                <h2><?= Html::encode(Yii::t('app', 'From discovery to first launch')) ?></h2>
             </div>
         </div>
         <div class="steps-grid">
             <article class="how-card">
                 <span class="how-num">01</span>
-                <h3>Browse &amp; filter</h3>
-                <p>Sort by newest, last update, downloads or rating. Filter by genre or search by title, studio or tag.</p>
+                <h3><?= Html::encode(Yii::t('app', 'Browse & filter')) ?></h3>
+                <p><?= Html::encode(Yii::t('app', 'Sort by newest, last update, downloads or rating. Filter by genre or search by title, studio or tag.')) ?></p>
             </article>
             <article class="how-card">
                 <span class="how-num">02</span>
-                <h3>Check your device</h3>
-                <p>Every page lists the Android version, RAM, storage, GPU and control options the port needs to run well.</p>
+                <h3><?= Html::encode(Yii::t('app', 'Check your device')) ?></h3>
+                <p><?= Html::encode(Yii::t('app', 'Every page lists the Android version, RAM, storage, GPU and control options the port needs to run well.')) ?></p>
             </article>
             <article class="how-card">
                 <span class="how-num">03</span>
-                <h3>Download &amp; install</h3>
-                <p>Follow the numbered guide, add the data package if one is needed, and start playing in a few minutes.</p>
+                <h3><?= Html::encode(Yii::t('app', 'Download & install')) ?></h3>
+                <p><?= Html::encode(Yii::t('app', 'Follow the numbered guide, add the data package if one is needed, and start playing in a few minutes.')) ?></p>
             </article>
         </div>
     </div>
@@ -224,19 +224,19 @@ $share = Site::setting('revenue_share', '50');
 <section class="creator-band">
     <div class="container creator-band-in">
         <div class="creator-band-copy">
-            <p class="kicker kicker-light">For port creators</p>
-            <h2>You forged the port.<br>We bring the players.</h2>
-            <p>Publish your releases, keep them updated, and earn <strong><?= Html::encode($share) ?>%</strong> of the revenue from ads on your download pages — paid monthly in USDT.</p>
+            <p class="kicker kicker-light"><?= Html::encode(Yii::t('app', 'For port creators')) ?></p>
+            <h2><?= Html::encode(Yii::t('app', 'You forged the port.')) ?><br><?= Html::encode(Yii::t('app', 'We bring the players.')) ?></h2>
+            <p><?= Html::encode(Yii::t('app', 'Publish your releases, keep them updated, and earn')) ?> <strong><?= Html::encode($share) ?>%</strong> <?= Html::encode(Yii::t('app', 'of the revenue from ads on your download pages — paid monthly in USDT.')) ?></p>
             <div class="creator-points">
-                <span><?= Icon::svg('check', 14) ?> Free listing</span>
-                <span><?= Icon::svg('check', 14) ?> Update dashboard</span>
-                <span><?= Icon::svg('check', 14) ?> Monthly payouts</span>
-                <span><?= Icon::svg('check', 14) ?> Your credits stay visible</span>
+                <span><?= Icon::svg('check', 14) ?> <?= Html::encode(Yii::t('app', 'Free listing')) ?></span>
+                <span><?= Icon::svg('check', 14) ?> <?= Html::encode(Yii::t('app', 'Update dashboard')) ?></span>
+                <span><?= Icon::svg('check', 14) ?> <?= Html::encode(Yii::t('app', 'Monthly payouts')) ?></span>
+                <span><?= Icon::svg('check', 14) ?> <?= Html::encode(Yii::t('app', 'Your credits stay visible')) ?></span>
             </div>
         </div>
         <div class="creator-band-cta">
-            <a class="btn btn-accent btn-lg" href="<?= Url::to(['/site/page', 'slug' => 'authors']) ?>">Become a partner</a>
-            <a class="btn btn-ghost-light btn-lg" href="<?= Url::to(['/site/page', 'slug' => 'guide']) ?>">Read the install guide</a>
+            <a class="btn btn-accent btn-lg" href="<?= Url::to(['/site/page', 'slug' => 'authors']) ?>"><?= Html::encode(Yii::t('app', 'Become a partner')) ?></a>
+            <a class="btn btn-ghost-light btn-lg" href="<?= Url::to(['/site/page', 'slug' => 'guide']) ?>"><?= Html::encode(Yii::t('app', 'Read the install guide')) ?></a>
         </div>
     </div>
 </section>

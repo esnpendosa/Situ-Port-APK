@@ -189,7 +189,7 @@ class SeedController extends Controller
             'site_name'           => 'PortForge',
             'site_tagline'        => 'PC & console games, forged for Android',
             'site_description'    => 'Discover Android ports of PC and console games. Browse releases and updates, compare requirements and download from a catalog refreshed every day.',
-            'contact_email'       => 'hello@portforge.example',
+            'contact_email'       => 'aadscreet@gmail.com',
             'telegram_url'        => 'https://t.me/',
             'ads_enabled'         => '1',
             'countdown_seconds'   => '10',

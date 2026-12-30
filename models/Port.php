@@ -46,6 +46,17 @@ class Port extends ActiveRecord
     public const EDITIONS = ['Full', 'Beta', 'Alpha', 'Demo', 'Update', 'Mod'];
     public const SORTS = ['new' => 'New', 'updated' => 'Last Update', 'downloads' => 'Most Downloaded', 'rating' => 'Top Rated'];
 
+    /** @return array<string,string> Translated sort labels keyed by sort slug. */
+    public static function sortLabels(): array
+    {
+        return [
+            'new'       => \Yii::t('app', 'Newest'),
+            'updated'   => \Yii::t('app', 'Last Update'),
+            'downloads' => \Yii::t('app', 'Most Downloaded'),
+            'rating'    => \Yii::t('app', 'Top Rated'),
+        ];
+    }
+
     public static function tableName(): string
     {
         return 'ports';

@@ -22,12 +22,12 @@ class DownloadController extends Controller
         /** @var Port|null $p */
         $p = Port::find()->with(['genre', 'links'])->where(['id' => $port, 'status' => 'published'])->one();
         if (!$p) {
-            throw new NotFoundHttpException('That port does not exist.');
+            throw new NotFoundHttpException(Yii::t('app', 'That port does not exist.'));
         }
         /** @var DownloadLink|null $l */
         $l = DownloadLink::find()->where(['id' => $link, 'port_id' => $p->id])->one();
         if (!$l) {
-            throw new NotFoundHttpException('That download is no longer available.');
+            throw new NotFoundHttpException(Yii::t('app', 'That download is no longer available.'));
         }
 
         // Issue a single-use token valid for 30 minutes.
@@ -57,23 +57,23 @@ class DownloadController extends Controller
         /** @var DownloadToken|null $t */
         $t = DownloadToken::find()->where(['token' => $token])->one();
         if (!$t) {
-            throw new NotFoundHttpException('This download link is not valid.');
+            throw new NotFoundHttpException(Yii::t('app', 'This download link is not valid.'));
         }
         $port = Port::findOne(['id' => $t->port_id, 'status' => 'published']);
         if (!$port) {
-            throw new NotFoundHttpException('That port does not exist.');
+            throw new NotFoundHttpException(Yii::t('app', 'That port does not exist.'));
         }
         $link = DownloadLink::find()->where(['id' => $t->link_id, 'port_id' => $port->id])->one();
 
         if (!$link || (int) $t->used === 1 || strtotime($t->expires_at) < time()) {
-            Yii::$app->session->setFlash('error', 'That download link has expired or was already used. Please start the download again.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'That download link has expired or was already used. Please start the download again.'));
             return $this->redirect(['/port/view', 'slug' => $port->slug, '#' => 'download']);
         }
 
         // Atomically consume the token.
         $consumed = DownloadToken::updateAll(['used' => 1], ['token' => $t->token, 'used' => 0]);
         if ($consumed !== 1) {
-            Yii::$app->session->setFlash('error', 'That download link was already used. Please start the download again.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'That download link was already used. Please start the download again.'));
             return $this->redirect(['/port/view', 'slug' => $port->slug, '#' => 'download']);
         }
 

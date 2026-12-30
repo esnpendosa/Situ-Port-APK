@@ -1,6 +1,7 @@
 <?php
 namespace app\controllers;
 
+use app\components\Site;
 use app\models\Application;
 use app\models\Genre;
 use app\models\Message;
@@ -47,20 +48,33 @@ class SiteController extends Controller
         return $this->render('index', compact('featured', 'fresh', 'updated', 'top', 'genres', 'stats'));
     }
 
+    public function actionLanguage(string $code = ''): Response
+    {
+        Site::setLanguage($code, true);
+        $back = Yii::$app->request->referrer;
+        $host = Yii::$app->request->getHostInfo();
+        if (!$back || ($host && !str_starts_with($back, $host))) {
+            $back = Url::to(['/site/index']);
+        }
+        return $this->redirect($back);
+    }
+
     public function actionPage(string $slug): string|Response
     {
         if (!array_key_exists($slug, Page::SLUGS)) {
-            throw new NotFoundHttpException('Page not found.');
+            throw new NotFoundHttpException(Yii::t('app', 'Page not found.'));
         }
         $page = Page::findOne(['slug' => $slug]);
         if (!$page) {
-            throw new NotFoundHttpException('Page not found.');
+            throw new NotFoundHttpException(Yii::t('app', 'Page not found.'));
         }
 
         if (Yii::$app->request->isPost) {
             $this->handlePageForm($slug);
             return $this->redirect(['/site/page', 'slug' => $slug]);
         }
+
+        $page = Site::translatedPage($page, $slug);
 
         return $this->render('page', ['page' => $page, 'slug' => $slug]);
     }
@@ -72,7 +86,7 @@ class SiteController extends Controller
 
         // Honeypot — real visitors never fill this hidden field.
         if (trim((string) ($post['website'] ?? '')) !== '') {
-            Yii::$app->session->setFlash('error', 'Your submission could not be processed.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Your submission could not be processed.'));
             return;
         }
 
@@ -84,7 +98,7 @@ class SiteController extends Controller
             $link    = mb_substr(trim((string) ($post['link'] ?? '')), 0, 300);
             $message = mb_substr(trim((string) ($post['message'] ?? '')), 0, 3000);
             if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $project === '' || $message === '') {
-                Yii::$app->session->setFlash('error', 'Please fill in your name, a valid email, the project name and a short message.');
+                Yii::$app->session->setFlash('error', Yii::t('app', 'Please fill in your name, a valid email, the project name and a short message.'));
                 return;
             }
             $m = new Application();
@@ -96,7 +110,7 @@ class SiteController extends Controller
             $m->status = 'new';
             $m->created_at = date('Y-m-d H:i:s');
             $m->save(false);
-            Yii::$app->session->setFlash('success', 'Thanks! Your partnership application was received. We usually reply within two business days.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Thanks! Your partnership application was received. We usually reply within two business days.'));
             return;
         }
 
@@ -104,7 +118,7 @@ class SiteController extends Controller
             $subject = mb_substr(trim((string) ($post['subject'] ?? '')), 0, 200);
             $body    = mb_substr(trim((string) ($post['body'] ?? '')), 0, 4000);
             if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $subject === '' || $body === '') {
-                Yii::$app->session->setFlash('error', 'Please fill in your name, a valid email, a subject and your message.');
+                Yii::$app->session->setFlash('error', Yii::t('app', 'Please fill in your name, a valid email, a subject and your message.'));
                 return;
             }
             $m = new Message();
@@ -115,7 +129,7 @@ class SiteController extends Controller
             $m->status = 'new';
             $m->created_at = date('Y-m-d H:i:s');
             $m->save(false);
-            Yii::$app->session->setFlash('success', 'Your message has been sent. We will get back to you soon.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Your message has been sent. We will get back to you soon.'));
             return;
         }
 
@@ -123,11 +137,11 @@ class SiteController extends Controller
             $title   = mb_substr(trim((string) ($post['title'] ?? '')), 0, 200);
             $details = mb_substr(trim((string) ($post['details'] ?? '')), 0, 2000);
             if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                Yii::$app->session->setFlash('error', 'Please enter a valid email address or leave it empty.');
+                Yii::$app->session->setFlash('error', Yii::t('app', 'Please enter a valid email address or leave it empty.'));
                 return;
             }
             if ($title === '' || $details === '') {
-                Yii::$app->session->setFlash('error', 'Please tell us the game title and a few details.');
+                Yii::$app->session->setFlash('error', Yii::t('app', 'Please tell us the game title and a few details.'));
                 return;
             }
             $m = new RequestItem();
@@ -138,11 +152,11 @@ class SiteController extends Controller
             $m->status = 'new';
             $m->created_at = date('Y-m-d H:i:s');
             $m->save(false);
-            Yii::$app->session->setFlash('success', 'Request received! We will add it to the community wishlist.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Request received! We will add it to the community wishlist.'));
             return;
         }
 
-        Yii::$app->session->setFlash('error', 'This page does not accept submissions.');
+        Yii::$app->session->setFlash('error', Yii::t('app', 'This page does not accept submissions.'));
     }
 
     public function actionSubscribe(): Response
@@ -154,7 +168,7 @@ class SiteController extends Controller
         $back  = Yii::$app->request->referrer ?: Url::to(['/site/index']);
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            Yii::$app->session->setFlash('error', 'Please enter a valid email address to subscribe.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Please enter a valid email address to subscribe.'));
             return $this->redirect($back . '#newsletter');
         }
         if (!Subscriber::find()->where(['email' => $email])->exists()) {
@@ -167,7 +181,7 @@ class SiteController extends Controller
                 // unique race — treat as subscribed
             }
         }
-        Yii::$app->session->setFlash('success', "You're on the list! New ports and updates will land in your inbox.");
+        Yii::$app->session->setFlash('success', Yii::t('app', "You're on the list! New ports and updates will land in your inbox."));
         return $this->redirect($back . '#newsletter');
     }
 

@@ -7,6 +7,7 @@ require_once __DIR__ . '/bootstrap.php';
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
+$languages = require __DIR__ . '/languages.php';
 
 $config = [
     'id' => 'portforge',
@@ -14,7 +15,24 @@ $config = [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'defaultRoute' => 'site/index',
+    'language' => $languages['default'],
+    'sourceLanguage' => 'en-US',
+    'on beforeRequest' => static function (): void {
+        \app\components\Site::applyLanguage();
+    },
     'components' => [
+        'i18n' => [
+            'translations' => [
+                'app*' => [
+                    'class' => yii\i18n\PhpMessageSource::class,
+                    'basePath' => '@app/messages',
+                    'sourceLanguage' => 'en-US',
+                    'fileMap' => [
+                        'app' => 'app.php',
+                    ],
+                ],
+            ],
+        ],
         'request' => [
             'cookieValidationKey' => 'c1f0a5d9b7e24c3a8f6d0b1e9a7c5d3f2e4b6a8c0d2f4e6a',
             'enableCsrfValidation' => true,
@@ -75,6 +93,8 @@ $config = [
                 'sitemap.xml' => 'site/sitemap',
                 'robots.txt' => 'site/robots',
                 'subscribe' => 'site/subscribe',
+                'language/<code:[a-z]{2}>' => 'site/language',
+                'language' => 'site/language',
                 '<slug:about|authors|guide|dmca|privacy|terms|disclaimer|contact|requests>' => 'site/page',
             ],
         ],

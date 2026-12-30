@@ -22,6 +22,26 @@ class Comment extends ActiveRecord
     public const TYPES = ['comment' => 'Comment', 'question' => 'Question', 'review' => 'Review'];
     public const STATUSES = ['approved', 'pending', 'spam'];
 
+    /** @return array<string,string> Translated comment type labels keyed by type slug. */
+    public static function typeLabels(): array
+    {
+        return [
+            'comment'  => \Yii::t('app', 'Comment'),
+            'question' => \Yii::t('app', 'Question'),
+            'review'   => \Yii::t('app', 'Review'),
+        ];
+    }
+
+    /** @return array<string,string> Translated plural labels for comment tabs. */
+    public static function typePluralLabels(): array
+    {
+        return [
+            'comment'  => \Yii::t('app', 'Comments'),
+            'question' => \Yii::t('app', 'Questions'),
+            'review'   => \Yii::t('app', 'Reviews'),
+        ];
+    }
+
     public static function tableName(): string
     {
         return 'comments';
