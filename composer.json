@@ -1,0 +1,42 @@
+{
+    "name": "portforge/portforge",
+    "description": "PortForge — a Yii 2 catalog and monetization platform for Android ports of PC & console games.",
+    "type": "project",
+    "license": "proprietary",
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-json": "*",
+        "ext-fileinfo": "*",
+        "yiisoft/yii2": "~2.0.51"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "config": {
+        "process-timeout": 1800,
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        },
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": ""
+        }
+    },
+    "scripts": {
+        "post-update-cmd": [
+            "@php yii assets/clear"
+        ],
+        "post-install-cmd": [
+            "@php yii assets/clear"
+        ]
+    }
+}

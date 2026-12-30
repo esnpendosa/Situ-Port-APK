@@ -1,0 +1,19 @@
+# Runtime generated files (cache, logs, sessions)
+/runtime/*
+!/runtime/.gitignore
+
+# Admin uploads (keep the hardening .htaccess)
+/assets/uploads/*
+!/assets/uploads/.htaccess
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling / OS
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.log

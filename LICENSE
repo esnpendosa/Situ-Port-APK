@@ -1,0 +1,46 @@
+PortForge Proprietary Source-Available License (v1.0)
+
+Copyright (c) 2026 esnpendosa. All rights reserved.
+Official repository: https://github.com/esnpendosa/Situ-Port-APK
+
+THIS PROJECT IS PROPRIETARY AND SOURCE-AVAILABLE, NOT OPEN SOURCE.
+
+The complete binding terms are set out in README.md, section 15
+("Lisensi dan Kontribusi"). By accessing, viewing, or using any part of
+this repository, you agree to those terms.
+
+Without prior written permission from the copyright owner
+(esnpendosa@gmail.com), you may NOT:
+
+1. sell, offer for sale, resell, trade, auction, rent, lease, license,
+   sublicense, or otherwise commercialize the source code or any
+   derivative work, in whole or in part;
+2. redistribute, upload, publish, mirror, publicly fork, or share the
+   source code on any other repository, platform, marketplace, forum,
+   chat group, or file host;
+3. reverse-engineer, decompile, disassemble, deobfuscate, scrape,
+   extract automatically, or use AI/LLM/code-assistant tools to
+   reconstruct, copy, summarize into code, or create substantially
+   similar derivative works from the source code;
+4. use the source code as training data, fine-tuning data, embeddings,
+   RAG source, prompt material, or input for any AI/ML model;
+5. remove, alter, obscure, or falsify any copyright, license,
+   attribution, watermark, or ownership notice;
+6. claim the source code as your own or register copyright/trademark
+   over any derivative work; or
+7. help, instruct, or facilitate anyone else to do any of the above.
+
+Viewing the source code on the official repository is permitted for
+personal evaluation and transparency only. Running, modifying,
+deploying, or using the source code requires ownership by, or prior
+written permission from, the copyright owner.
+
+CONTRIBUTIONS: Contact esnpendosa@gmail.com or https://github.com/esnpendosa
+and obtain prior written approval BEFORE forking publicly, publishing
+code, or opening a pull request. Only the owner or contributors with
+written permission may push to the official repository.
+
+Third-party components in vendor/ remain under their respective
+licenses (see composer.lock and the LICENSE files in vendor/).
+
+THE SOURCE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
